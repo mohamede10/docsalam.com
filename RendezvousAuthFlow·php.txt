@@ -1,0 +1,269 @@
+<?php
+session_start();
+require_once "config/db.php";
+
+// --- Rendez-vous pour FullCalendar
+$appointments = $pdo->query("
+    SELECT r.id, r.date_rdv, r.heure_rdv, u.first_name, u.last_name, d.specialite
+    FROM rendezvous r
+    JOIN doctors_info d ON r.medecin_id = d.user_id
+    JOIN users u ON u.id = d.user_id
+    WHERE d.statut='valide'
+")->fetchAll(PDO::FETCH_ASSOC);
+
+$events = [];
+foreach ($appointments as $rdv) {
+    $events[] = [
+        'title' => htmlspecialchars($rdv['first_name'].' '.$rdv['last_name'].' ('.$rdv['specialite'].')'),
+        'start' => $rdv['date_rdv'].'T'.$rdv['heure_rdv'],
+        'allDay' => false
+    ];
+}
+$events_json = json_encode($events);
+
+// --- Spécialités
+$specialites = $pdo->query("SELECT DISTINCT specialite FROM doctors_info WHERE statut='valide' ORDER BY specialite")->fetchAll(PDO::FETCH_COLUMN);
+
+// --- Médecins avec pays et ville depuis users
+$medecins_data = $pdo->query("
+    SELECT u.id, u.first_name, u.last_name, d.specialite, u.country AS pays, u.city AS ville
+    FROM users u
+    JOIN doctors_info d ON u.id = d.user_id
+    WHERE d.statut='valide'
+")->fetchAll(PDO::FETCH_ASSOC);
+
+$medecins_by_spec = [];
+foreach ($medecins_data as $med) {
+    $spec_nom = $med['specialite'] ?? 'Autre';
+    $medecins_by_spec[$spec_nom][] = [
+        'id' => $med['id'],
+        'nom' => $med['first_name'].' '.$med['last_name'],
+        'pays' => $med['pays'] ?? '-',
+        'ville' => $med['ville'] ?? '-'
+    ];
+}
+
+// --- Pays et villes depuis users
+$pays_list = $pdo->query("SELECT DISTINCT country FROM users WHERE role='medecin' ORDER BY country")->fetchAll(PDO::FETCH_COLUMN);
+$villes_data = $pdo->query("SELECT country, city FROM users WHERE role='medecin' ORDER BY country, city")->fetchAll(PDO::FETCH_ASSOC);
+
+$villes_by_pays = [];
+foreach($villes_data as $v){
+    $villes_by_pays[$v['country']][] = $v['city'];
+}
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Prendre Rendez-vous - DocSalam</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+<style>
+body { padding-top: 50px; background-color: #f8f9fa; }
+#calendar { max-width:100%; height:600px; margin:0 auto; }
+.doctor-card { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; background: #fff; }
+.left-panel { background:#fff; padding:15px; border-radius:5px; box-shadow:0 4px 12px rgba(0,0,0,0.05); margin-bottom:20px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2 class="text-center mb-4">Choisissez un créneau pour votre rendez-vous</h2>
+  <div id="calendar"></div>
+</div>
+
+<!-- Modal rendez-vous -->
+<div class="modal fade" id="rdvModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-body">
+
+        <!-- Connexion / inscription -->
+        <div id="authSection">
+          <p class="text-center fw-bold">Avez-vous déjà un compte ?</p>
+          <ul class="nav nav-tabs mb-3" id="authTabs">
+            <li class="nav-item">
+              <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login">Oui, je me connecte</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register">Non, je m'inscris</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="login">
+              <div class="mb-3">
+                <input type="email" class="form-control" id="loginEmail" placeholder="Email">
+              </div>
+              <div class="mb-3">
+                <input type="password" class="form-control" id="loginPassword" placeholder="Mot de passe">
+              </div>
+              <button type="button" class="btn btn-primary w-100" id="btnLogin">Se connecter</button>
+              <div id="loginMsg" class="mt-2 text-danger"></div>
+            </div>
+            <div class="tab-pane fade" id="register">
+              <div class="mb-3">
+                <input type="email" class="form-control" id="regEmail" placeholder="Email">
+              </div>
+              <div class="mb-3">
+                <input type="password" class="form-control" id="regPassword" placeholder="Mot de passe">
+              </div>
+              <button type="button" class="btn btn-success w-100" id="btnRegister">S'inscrire</button>
+              <div id="regMsg" class="mt-2 text-danger"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire rendez-vous -->
+        <div id="appointmentSection" style="display:none;">
+          <h5 class="text-center">Confirmez votre rendez-vous</h5>
+          <form id="appointmentForm" method="POST">
+            <input type="hidden" name="date_rdv" id="modalDate">
+            <div class="mb-3">
+              <label>Date choisie</label>
+              <input type="text" id="displayDate" class="form-control" disabled>
+            </div>
+            <div class="mb-3">
+              <label>Créneau horaire</label>
+              <select id="timeSlotSelect" name="heure_rdv" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+              <label>Spécialité</label>
+              <select id="specialiteSelect" name="specialite" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+              <label>Médecin</label>
+              <select id="medecinSelect" name="medecin_id" class="form-select" required></select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Valider le rendez-vous</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<script>
+const medecins_by_spec = <?= json_encode($medecins_by_spec) ?>;
+const villes_by_pays = <?= json_encode($villes_by_pays) ?>;
+const events = <?= $events_json ?>;
+let isLoggedIn = <?= isset($_SESSION['user_id']) ? 'true' : 'false' ?>;
+let selectedDate = null;
+
+// Fonction pour afficher le formulaire RDV
+function showAppointmentForm(){
+  document.getElementById('authSection').style.display = 'none';
+  document.getElementById('appointmentSection').style.display = 'block';
+  document.getElementById('displayDate').value = selectedDate;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const calendarEl = document.getElementById('calendar');
+  const calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    selectable: true,
+    events: events,
+    dateClick: function(info) {
+      selectedDate = info.dateStr;
+      document.getElementById('modalDate').value = info.dateStr;
+
+      // Créneaux horaires disponibles
+      const timeSelect = document.getElementById('timeSlotSelect');
+      timeSelect.innerHTML = '';
+      for(let h=9; h<17; h++){
+        ['00','30'].forEach(min=>{
+          const t = h.toString().padStart(2,'0')+':'+min;
+          const option = document.createElement('option');
+          option.value = t; option.textContent = t;
+          if(events.some(e => e.start === info.dateStr+'T'+t)) option.disabled = true;
+          timeSelect.appendChild(option);
+        });
+      }
+
+      // Spécialités
+      const specSelect = document.getElementById('specialiteSelect');
+      specSelect.innerHTML = '<option value="" selected disabled>Choisir une spécialité</option>';
+      Object.keys(medecins_by_spec).forEach(spec=>{
+        const opt = document.createElement('option');
+        opt.value = spec;
+        opt.textContent = spec;
+        specSelect.appendChild(opt);
+      });
+
+      // Médecins
+      const medSelect = document.getElementById('medecinSelect');
+      medSelect.innerHTML = '<option value="" selected disabled>Choisir un médecin</option>';
+
+      const modal = new bootstrap.Modal(document.getElementById('rdvModal'));
+      if(isLoggedIn){ showAppointmentForm(); }
+      else {
+        document.getElementById('authSection').style.display = 'block';
+        document.getElementById('appointmentSection').style.display = 'none';
+      }
+      modal.show();
+    }
+  });
+  calendar.render();
+
+  // Spécialité → médecins
+  const specSelect = document.getElementById('specialiteSelect');
+  const medSelect = document.getElementById('medecinSelect');
+  specSelect.addEventListener('change', function(){
+    const spec = this.value;
+    medSelect.innerHTML = '<option value="" selected disabled>Choisir un médecin</option>';
+    if(medecins_by_spec[spec]){
+      medecins_by_spec[spec].forEach(d=>{
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = d.nom + ' ('+d.ville+', '+d.pays+')';
+        medSelect.appendChild(opt);
+      });
+    }
+  });
+
+  // Login/Register
+  document.getElementById('btnLogin').addEventListener('click', function(){
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value.trim();
+    if(!email || !password) return alert('Veuillez remplir tous les champs');
+    fetch('ajax_login.php', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email,password})})
+      .then(r=>r.json()).then(res=>{
+        if(res.success){ isLoggedIn = true; showAppointmentForm(); } 
+        else { document.getElementById('loginMsg').textContent = res.message; }
+      });
+  });
+
+  document.getElementById('btnRegister').addEventListener('click', function(){
+    const email = document.getElementById('regEmail').value.trim();
+    const password = document.getElementById('regPassword').value.trim();
+    if(!email || !password) return alert('Veuillez remplir tous les champs');
+    fetch('ajax_register.php', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({email,password})})
+      .then(r=>r.json()).then(res=>{
+        if(res.success){ isLoggedIn = true; showAppointmentForm(); } 
+        else { document.getElementById('regMsg').textContent = res.message; }
+      });
+  });
+
+  document.getElementById('appointmentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!isLoggedIn){ alert('Veuillez vous connecter'); return; }
+    const formData = new FormData(this);
+    fetch('submit_appointment.php', {method:'POST', body:formData})
+      .then(r=>r.json()).then(res=>{
+        if(res.success){ alert('Rendez-vous réservé !'); location.reload(); } 
+        else { alert(res.message); }
+      });
+  });
+});
+</script>
+
+</body>
+</html>

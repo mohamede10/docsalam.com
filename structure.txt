@@ -1,0 +1,44 @@
+docsalam/
+│── public/                 # Fichiers accessibles depuis le navigateur
+│   ├── index.php           # Point d'entrée (Front Controller)
+│   ├── css/                # Fichiers CSS
+│   ├── js/                 # Scripts JS
+│   └── uploads/            # Photos de profil, fichiers médicaux, etc.
+│
+│── app/
+│   ├── controllers/        # Contrôleurs (logique métier)
+│   │   ├── HomeController.php
+│   │   ├── AuthController.php
+│   │   ├── PatientController.php
+│   │   ├── MedecinController.php
+│   │   ├── AdminController.php
+│   │   └── PaiementController.php
+│   │
+│   ├── models/             # Modèles (accès à la BD)
+│   │   ├── User.php
+│   │   ├── Patient.php
+│   │   ├── Medecin.php
+│   │   ├── RendezVous.php
+│   │   ├── Paiement.php
+│   │   └── Annonce.php
+│   │
+│   ├── views/              # Vues (HTML + Bootstrap)
+│   │   ├── auth/           # login, register
+│   │   ├── patient/        # dashboard patient
+│   │   ├── medecin/        # dashboard medecin
+│   │   ├── admin/          # dashboard admin
+│   │   └── templates/      # header.php, footer.php, sidebar.php
+│   │
+│   └── core/               # Classes de base
+│       ├── Database.php    # Connexion PDO sécurisée
+│       ├── Controller.php  # Classe parent des contrôleurs
+│       ├── Model.php       # Classe parent des modèles
+│       ├── Router.php      # Gestion des routes
+│       └── Session.php     # Sécurité sessions
+│
+│── config/
+│   └── config.php          # Constantes (DB, clés API, etc.)
+│
+│── vendor/                 # Librairies externes (PHPMailer, etc.)
+│
+└── .htaccess               # Réécriture des URLs (Apache)

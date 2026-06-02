@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <title>docsalam</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+
+
+    
+    <style>
+        /* Effets de survol */
+        h4:hover {
+            color: #28a745;
+            transition: color 0.3s ease-in-out;
+        }
+        .list-unstyled li i:hover {
+            color: #ffc107;
+            transform: scale(1.3);
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease-in-out;
+        }
+        .about-bg img:hover {
+            transform: scale(1.05);
+            transition: transform 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-xxl bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+        <!-- Navbar Start -->
+        <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+        <a href="index.php" class="navbar-brand d-flex align-items-center text-center py-0 px-4 px-lg-5">
+                <h1 class="m-0 text-primary">Doc<strong class="text-secondary">Salam</strong> 
+</h1>
+            </a>
+            <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto p-4 p-lg-0">
+                 <a href="index.php" class="nav-item nav-link">Accueil</a>
+                            <style>
+                            .clignote {
+                                color: red; /* couleur du texte */
+                                font-weight: bold;
+                                animation: clignoter 10s linear infinite;
+                            }
+
+                            @keyframes clignoter {
+                                0%, 50%, 100% {
+                                    opacity: 2;
+                                }
+                                25%, 75% {
+                                    opacity: 0;
+                                }
+                            }
+                            </style>
+
+                    <a href="about.html" class="nav-item nav-link"> <strong class="text-success">DocSalam</strong></a>
+                    <a href="services.html" class="nav-item nav-link">Services</a>
+                    <a href="https://wa.me/+224613147070" class="nav-item nav-link">Contact</a>
+                    <a href="login.php" class="nav-item nav-link">Connexion</a>
+                </div>
+                <a href="admin/voir_medecins.php" class="btn btn-primary rounded-0 py-4 px-lg-5 d-none d-lg-block">Prendre Rendez-vous<i class="fa fa-arrow-right ms-3"></i></a>
+            </div>
+        </nav>
+        <!-- Navbar End -->
+
+        <!-- Carousel Start -->
+        <div class="container-fluid p-0">
+            <div class="owl-carousel header-carousel position-relative">
+                <div class="owl-carousel-item position-relative">
+                    <img class="img-fluid" src="img/04.jpg" alt="">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(43, 57, 64, .5);">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                                <div class="col-10 col-lg-8">
+                                    <h1 class="display-3 text-white animated slideInDown mb-4">Ma SANTE <strong class="text-success">DocSalam</strong> </h1>
+                                    <p class="fs-5 fw-medium text-white mb-4 pb-2" style="text-align: justify;">
+                                        Vivez une expérience médicale simple et rapide. 
+                                        Avec <strong>DocSalam</strong>, consultez des médecins certifiés, obtenez des conseils et prenez rendez-vous en quelques clics, où que vous soyez.
+                                    </p>
+                                    <a href="" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft rounded-pill">
+                                        <i class="bi bi-search"></i> Chercher un Médecin
+                                    </a>
+                                    <a href="admin/voir_medecins.php" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight rounded-pill">
+                                        <i class="bi bi-calendar-plus"></i> Prende Rendez-vous
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="owl-carousel-item position-relative">
+                    <img class="img-fluid" src="img/4.jpg" alt="">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center" style="background: rgba(43, 57, 64, .5);">
+                        <div class="container">
+                            <div class="row justify-content-start">
+                               <div class="col-10 col-lg-8">
+                                <h1 class="display-3 text-white animated slideInDown mb-4">Consultation en ligne</h1>
+                                <p class="fs-5 fw-medium text-white mb-4 pb-2">
+                                    Accédez facilement à des médecins qualifiés depuis chez vous. Prenez rendez-vous en ligne, consultez vos résultats et recevez des conseils médicaux en toute sécurité, sans vous déplacer.
+                                </p>
+                                <a href="admin/voir_medecins.php" class="btn btn-primary py-md-3 px-md-5 me-3 animated slideInLeft rounded-pill">
+                                    <i class="bi bi-calendar-plus"></i> Prendre Rendez-vous
+                                </a>
+                                <a href="medecins-disponibles.php" class="btn btn-secondary py-md-3 px-md-5 animated slideInRight rounded-pill">
+                                   <i class="bi bi-search"></i>Voir les Médecins
+                                </a>
+                            </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Carousel End -->
+ <style>
+        /* Effets de survol */
+        h4:hover {
+            color: #28a745;
+            transition: color 0.3s ease-in-out;
+        }
+        .list-unstyled li i:hover {
+            color: #ffc107;
+            transform: scale(1.3);
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease-in-out;
+        }
+        .about-bg img:hover {
+            transform: scale(1.05);
+            transition: transform 0.5s ease;
+        }
+    </style>
+
+        <!-- About Start -->
+        <div class="container-xxl py-4">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.1s">
+                        <div class="row g-0 about-bg rounded overflow-hidden"> 
+                           
+                            <div class="col-6 text-start">
+                                <img class="img-fluid w-100" src="img/19.png">
+                            </div> 
+                               <div class="col-6 text-start">
+                                <img class="img-fluid" src="img/14.jpg" style="width: 85%; margin-top: 15%;">
+                            </div>
+                            <div class="col-6 text-start">
+                                <img class="img-fluid" src="img/12.jpg" style="width: 85%; margin-top: 15%;">
+                            </div>
+
+                             <div class="col-6 text-start">
+                                <img class="img-fluid" src="img/200.png" style="width: 85%; margin-top: 15%;">
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                          <h1 class="mb-4"><strong class="text-success">DocSalam </strong> &nbsp; &nbsp; votre <strong class="text-success">SANTE</strong></h1>
+                        <p style="text-align: justify; color: black;">
+                           Est une plateforme innovante de mise en relation entre patients et professionnels de santé. 
+                            Elle facilite l’accès aux soins en permettant de trouver rapidement un praticien adapté, de prendre rendez-vous en ligne, et de bénéficier d’un suivi personnalisé. <br> <strong>En Afrique</strong>, le système de santé fait face à de nombreux défis structurels et organisationnels. Malgré les efforts engagés par les autorités publiques et les partenaires techniques, l’accès équitable à des soins de qualité demeure limité, en particulier dans les zones rurales et périurbaines. Les inégalités géographiques, la faible densité de professionnels de santé, le manque de spécialisation, ainsi que les longues files d’attente dans les centres de soins, compromettent la prise en charge rapide et efficace des patients.
+                            Par ailleurs, l’accès à l’information médicale reste souvent difficile, et de nombreux citoyens manquent de repères pour s’orienter vers les bons services de santé. Les outils numériques sont encore peu exploités dans ce secteur, alors même que l’utilisation des smartphones et d’Internet est en forte croissance dans le pays, notamment chez les jeunes et en milieu urbain. <br>
+                            Face à ces constats, <strong class="text-success">DocSalam</strong> se positionne comme une solution innovante et adaptée au contexte guinéen, visant à moderniser l’accès aux soins tout en tenant compte des réalités locales. La plateforme permettra : <br>
+                            Aux patients, de trouver rapidement un professionnel de santé disponible, de prendre rendez-vous en ligne ou en téléconsultation, et de gérer plus efficacement leur suivi médical. <br>
+                            Aux professionnels de santé, d’optimiser leur gestion de planning, de gagner en visibilité, et d’améliorer la qualité de leur service via des outils numériques simples et accessibles. <br>
+                            Aux acteurs de santé publique, de mieux coordonner les soins, de renforcer la prévention, et de collecter des données utiles pour la planification <sanitaire class="br"></sanitaire>
+                            <strong class="text-success">DocSalam </strong> ambitionne de devenir un pont numérique entre les patients et le système de santé, en misant sur des solutions accessibles, sécurisées et inclusives, en particulier pour les jeunes, les femmes enceintes, les personnes vivant en zones enclavées, ou les malades chroniques. <br>
+                            Cette plateforme s’inscrit dans la dynamique de transformation numérique engagée en <strong class="text-dark">Guinée </strong> et répond aux objectifs de développement durable, notamment en matière de santé pour tous et de réduction des inégalités d’accès aux soins.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- About End -->
+
+        <!-- Objectifs, Missions, Vision -->
+        <div class="container-xxl py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Pourquoi <strong class="text-success">DocSalam</strong> ?</h2>
+                <div class="row g-4">
+
+                    <!-- Objectifs -->
+                    <div class="col-md-4">
+                        <h4><i class="fas fa-bullseye text-primary me-2"></i>Objectifs</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Faciliter l'accès aux soins pour tous</li>
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Offrir une plateforme sécurisée de téléconsultation</li>
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Améliorer la coordination entre patients et professionnels</li>
+                        </ul>
+                    </div>
+
+                    <!-- Missions -->
+                    <div class="col-md-4">
+                        <h4><i class="fas fa-tasks text-primary me-2"></i>Missions</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Proposer des consultations en ligne avec des spécialistes</li>
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Assurer un suivi personnalisé des patients</li>
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Offrir un accès facile aux laboratoires et services d’urgence</li>
+                        </ul>
+                    </div>
+
+                    <!-- Vision -->
+                    <div class="col-md-4">
+                        <h4><i class="fas fa-eye text-primary me-2"></i>Vision</h4>
+                        <ul class="list-unstyled">
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Devenir la référence numérique des soins de santé en Guinée</li>
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Moderniser l’accès aux soins tout en respectant les réalités locales</li>
+                            <li><i class="fa fa-check-circle text-success me-2"></i>Promouvoir la prévention et le bien-être pour tous</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Valeurs -->
+        <div class="container-xxl py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Nos Valeurs</h2>
+                <div class="row g-4">
+                    <div class="col-md-3 text-center">
+                        <i class="fas fa-heart fa-2x text-primary mb-2"></i>
+                        <h5>Empathie</h5>
+                        <p>Mettre le patient au cœur de notre action.</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                        <h5>Sécurité</h5>
+                        <p>Garantir la confidentialité et la sécurité des données médicales.</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <i class="fas fa-globe fa-2x text-primary mb-2"></i>
+                        <h5>Accessibilité</h5>
+                        <p>Rendre les soins disponibles pour tous, même dans les zones reculées.</p>
+                    </div>
+                    <div class="col-md-3 text-center">
+                        <i class="fas fa-lightbulb fa-2x text-primary mb-2"></i>
+                        <h5>Innovation</h5>
+                        <p>Proposer des solutions numériques adaptées au contexte local.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+<!-- Section "Comment ça marche ?" avec menu déroulant -->
+        <div class="container-xxl py-5 text-white">
+            <div class="container">
+
+                <!-- Titre cliquable -->
+                <h5 class="text-center mb-2">
+                    <a class="text-white text-decoration-none " data-bs-toggle="collapse" href="#collapseHowItWorks" role="button" aria-expanded="false" aria-controls="collapseHowItWorks ">
+                        <strong class="text-success">DocSalam comment ça marche ?</strong> <i class="fa fa-chevron-down ms-2 clignote text-success"></i>
+                    </a>
+                </h5>
+
+                <!-- Contenu déroulant -->
+                <div class="collapse" id="collapseHowItWorks">
+                    <div class="row g-2 text-center mt-2 text-success border rounded-pill">
+                        <div class="col-lg-3 col-sm-6">
+                            <i class="fa fa-search fa-2x mb-3"></i>
+                            <h5>1. Recherchez un médecin</h5>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <i class="fa fa-calendar-check fa-2x mb-3"></i>
+                            <h5>2. Prenez rendez-vous</h5>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <i class="fa fa-laptop-medical fa-2x mb-3"></i>
+                            <h5>3. Consultez en ligne</h5>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <i class="fa fa-file-medical fa-2x mb-3"></i>
+                            <h5>4. Recevez vos résultats</h5>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+ <!-- Footer Start -->
+        <div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+            <div class="container py-1">
+                <div class="row g-5">
+                    <!-- À propos de l'entreprise -->
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">DocSalam</h5>
+                        <p style="text-align: justify;">
+                            Votre santé, notre priorité. Consultez un médecin en ligne et obtenez des conseils médicaux facilement, 
+                            avec un accompagnement de praticiens compétents à chaque étape de votre parcours santé.
+                        </p>
+                    </div>
+
+                    <!-- Liens rapides -->
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Liens rapides</h5>
+                        <a class="btn btn-link text-white-50" href="#">À propos</a>
+                        <a class="btn btn-link text-white-50" href="#">Services</a>
+                        <a class="btn btn-link text-white-50" href="#">Prendre rendez-vous</a>
+                        <a class="btn btn-link text-white-50" href="#">Contact</a>
+                        <a class="btn btn-link text-white-50" href="#">FAQ</a>
+                    </div>
+
+                    <!-- Contact -->
+                    <div class="col-lg-3 col-md-6">
+                        <h5 class="text-white mb-4">Contact</h5>
+                        <p class="mb-2"><i class="fa fa-map-marker-alt text-success me-3"></i>Conakry, Guinée</p>
+                        <p class="mb-2"><i class="fa fa-phone-alt text-success me-3"></i>+224 613 147 070</p>
+                        <p class="mb-2"><i class="fa fa-envelope text-success me-3"></i>contact@docsalam.com</p>
+                        <div class="d-flex pt-2">
+                            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-twitter"></i></a>
+                            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-youtube"></i></a>
+                            <a class="btn btn-outline-light btn-social" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <!-- Partenaires -->
+        <div class="col-lg-3 col-md-6">
+            <h5 class="text-white mb-4">Nos Partenaires</h5>
+            <div class="row g-2">
+                <div class="col-6">
+                    <img src="img/partenaire1.png" alt="Partenaire 1" class="img-fluid bg-white p-2" style="height:60px; width:100%; object-fit:contain; border-radius:8px;">
+                </div>
+                <div class="col-6">
+                    <img src="img/partenaire2.png" alt="Partenaire 2" class="img-fluid bg-white p-2" style="height:60px; width:100%; object-fit:contain; border-radius:8px;">
+                </div>
+                <div class="col-6">
+                    <img src="img/partenaire3.png" alt="Partenaire 3" class="img-fluid bg-white p-2" style="height:60px; width:100%; object-fit:contain; border-radius:8px;">
+                </div>
+                <div class="col-6">
+                    <img src="img/partenaire4.png" alt="Partenaire 4" class="img-fluid bg-white p-2" style="height:60px; width:100%; object-fit:contain; border-radius:8px;">
+                </div>
+            </div>
+        </div>
+                </div>
+            </div>
+
+            <!-- Copyright -->
+            <div class="container">
+                <div class="copyright py-3">
+                    <div class="row">
+                        <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                            &copy; <a class="border-bottom" href="#">DocSalam</a>, Tous droits réservés. 
+                            Développé par <a class="border-bottom" href="https://cotechservices.com">COTECH SERVICES</a>
+                        </div>
+                        <div class="col-md-6 text-center text-md-end">
+                            <div class="footer-menu">
+                                <a href="#">Accueil</a>
+                                <a href="#">Mentions légales</a>
+                                <a href="#">Aide</a>
+                                <a href="#">FAQ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer End -->
+                <!-- Back to Top
+                <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a> -->
+            </div>
+            <!-- JavaScript Libraries -->
+            <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        
+            <script src="lib/easing/easing.min.js"></script>
+            <script src="lib/waypoints/waypoints.min.js"></script>
+            <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+            <script src="lib/wow/wow.min.js"></script>
+            <!-- Template Javascript -->
+            <script src="js/main.js"></script>
+        </body>
+        </html>
